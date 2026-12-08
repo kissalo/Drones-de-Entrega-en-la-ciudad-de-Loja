@@ -41,6 +41,7 @@ export class MinHeap {
   }
 
   pop() {
+    if (this.n === 0) return -1;
     const k = this.claves, v = this.valores;
     const tope = v[0];
     this.claveTope = k[0];
