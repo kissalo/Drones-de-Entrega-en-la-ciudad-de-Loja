@@ -1,6 +1,6 @@
 {
   "name": "drones-loja",
-  "version": "1.0.0",
+  "version": "2.1.1",
   "description": "Enrutamiento 3D multicapa para drones de entrega urbana en Loja (Estructura de Datos)",
   "type": "module",
   "scripts": {
@@ -11,8 +11,11 @@
     "benchmark": "node pruebas/benchmark.js",
     "ordenar": "node --expose-gc pruebas/benchmark-ordenamiento.js",
     "prueba:orden": "node pruebas/prueba-ordenamiento.js",
+    "busqueda": "node pruebas/benchmark-busqueda.js",
+    "prueba:busqueda": "node busqueda/prueba-busqueda.js && node busqueda/prueba-busqueda-archivo.js",
     "prueba:heap": "node pruebas/prueba-heap.js",
-    "busqueda": "node pruebas/benchmark-busqueda.js"
+    "benchmark:heap": "node pruebas/benchmark-heap.js",
+    "prueba:todo": "npm run prueba && npm run prueba:orden && npm run prueba:busqueda && npm run prueba:heap"
   },
   "dependencies": {
     "chart.js": "^4.6.1",
