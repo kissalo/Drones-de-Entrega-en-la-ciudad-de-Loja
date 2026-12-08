@@ -11,6 +11,7 @@
     "benchmark": "node pruebas/benchmark.js",
     "ordenar": "node --expose-gc pruebas/benchmark-ordenamiento.js",
     "prueba:orden": "node pruebas/prueba-ordenamiento.js",
+    "prueba:heap": "node pruebas/prueba-heap.js",
     "busqueda": "node pruebas/benchmark-busqueda.js"
   },
   "dependencies": {
