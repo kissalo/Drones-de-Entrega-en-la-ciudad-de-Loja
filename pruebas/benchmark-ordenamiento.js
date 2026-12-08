@@ -4,6 +4,13 @@ import { DATA_DIR } from '../server/config.js';
 import { cargarEdificiosLista } from '../server/datos/cargador-stream.js';
 import { mergeSort, quickSort, crearComparador } from '../server/ordenamiento/index.js';
 import { generarEdificios } from './datos-sinteticos.js';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+// Copia todo lo que se imprime para guardarlo al final en un .txt
+const salida = [`Corrida: ${new Date().toLocaleString('es-EC')}`];
+const imprimir = console.log;
+console.log = (...partes) => { imprimir(...partes); salida.push(partes.join(' ')); };
 
 const REPETICIONES = 5;
 const MB = 1024 * 1024;
@@ -57,5 +64,8 @@ for (const n of tamanos) {
     }
   }
 }
-console.log('\n--- Filas para pegar en la tabla LaTeX del informe ---');
-console.log(filasLatex.join('\n'));
+
+const carpeta = fileURLToPath(new URL('./resultados/', import.meta.url));
+fs.mkdirSync(carpeta, { recursive: true });
+fs.writeFileSync(carpeta + 'ordenamiento.txt', salida.join('\n') + '\n');
+imprimir('\nGuardado en pruebas/resultados/ordenamiento.txt');

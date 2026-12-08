@@ -1,0 +1,54 @@
+Corrida: 7/12/2026, 9:03:19 p. m.
+=== Dataset del proyecto: edificios.ndjson (167 registros) ===
+
+ANTES (orden del archivo):
+  #  1  altura= 113.8  zmax=2250.5  área= 2784 m²
+  #  2  altura= 111.1  zmax=2199.8  área= 3074 m²
+  #  3  altura= 114.5  zmax=2223.0  área= 2285 m²
+  #  4  altura= 110.0  zmax=2308.1  área= 2715 m²
+  #  5  altura= 133.6  zmax=2299.9  área= 1967 m²
+  #  6  altura= 117.2  zmax=2215.7  área= 3545 m²
+  #  7  altura= 112.0  zmax=2176.5  área= 5626 m²
+  #  8  altura= 119.9  zmax=2335.3  área= 1623 m²
+  ...
+
+DESPUÉS (MergeSort, altura desc + área asc):
+  #  5  altura= 133.6  zmax=2299.9  área= 1967 m²
+  #  8  altura= 119.9  zmax=2335.3  área= 1623 m²
+  #  6  altura= 117.2  zmax=2215.7  área= 3545 m²
+  #  3  altura= 114.5  zmax=2223.0  área= 2285 m²
+  #  1  altura= 113.8  zmax=2250.5  área= 2784 m²
+  #  7  altura= 112.0  zmax=2176.5  área= 5626 m²
+  #  2  altura= 111.1  zmax=2199.8  área= 3074 m²
+  #  4  altura= 110.0  zmax=2308.1  área= 2715 m²
+  ...
+
+DESPUÉS (QuickSort, altura desc + área asc):
+  #  5  altura= 133.6  zmax=2299.9  área= 1967 m²
+  #  8  altura= 119.9  zmax=2335.3  área= 1623 m²
+  #  6  altura= 117.2  zmax=2215.7  área= 3545 m²
+  #  3  altura= 114.5  zmax=2223.0  área= 2285 m²
+  #  1  altura= 113.8  zmax=2250.5  área= 2784 m²
+  #  7  altura= 112.0  zmax=2176.5  área= 5626 m²
+  #  2  altura= 111.1  zmax=2199.8  área= 3074 m²
+  #  4  altura= 110.0  zmax=2308.1  área= 2715 m²
+  ...
+
+=== Tiempos y memoria (mediana de 5 repeticiones, Node v24.21.0) ===
+Algoritmo  Criterio                  Registros   Tiempo (ms)  Memoria (MB)
+MergeSort  altura (desc)                   167        0.222         0.03
+QuickSort  altura (desc)                   167        0.110         0.03
+MergeSort  altura desc + área asc          167        0.093         0.04
+QuickSort  altura desc + área asc          167        0.069         0.04
+MergeSort  altura (desc)                  1000        0.493         0.26
+QuickSort  altura (desc)                  1000        0.423         0.27
+MergeSort  altura desc + área asc         1000        0.468         0.28
+QuickSort  altura desc + área asc         1000        0.536         0.35
+MergeSort  altura (desc)                 10000        6.201         3.56
+QuickSort  altura (desc)                 10000        3.380         0.20
+MergeSort  altura desc + área asc        10000        6.053         0.15
+QuickSort  altura desc + área asc        10000        6.596         1.66
+MergeSort  altura (desc)                100000      115.119         8.00
+QuickSort  altura (desc)                100000       40.284         0.84
+MergeSort  altura desc + área asc       100000      122.634         7.54
+QuickSort  altura desc + área asc       100000      103.868        18.89
