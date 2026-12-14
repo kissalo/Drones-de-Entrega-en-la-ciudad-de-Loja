@@ -5,11 +5,15 @@ import {
   VEL_CRUCERO, VEL_DESCENSO, ALTURA_ENTREGA,
 } from './config.js';
 import { Despachador } from './pedidos/despachador.js';
+import { CatalogoEdificios } from './edificios/catalogo.js';
+
 
 const app = express();
 app.use(express.json());
 app.use('/data', express.static(DATA_DIR));            // el cliente 3D descarga mapa y edificios
 const despachador = new Despachador();
+const catalogo = await CatalogoEdificios.cargar(DATA_DIR + 'edificios.ndjson');   // ordenado por altura (MergeSort)
+
 
 const esEntero = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
 
@@ -49,5 +53,26 @@ app.post('/api/obstaculos', (req, res) => {
   despachador.reportarObstaculo({ x, y, z, radio });
   res.json({ ok: true });
 });
+
+// Consulta de edificios (Unidad 2): ordenamiento + búsqueda binaria.
+//   GET /api/edificios?masAltosQue=100&limite=10   |   GET /api/edificios?altura=113.8
+app.get('/api/edificios', (req, res) => {
+  const limite = Math.min(Number(req.query.limite) || 50, 500);
+  if (req.query.altura !== undefined) {
+    const h = Number(req.query.altura);
+    if (!Number.isFinite(h)) return res.status(400).json({ error: 'altura inválida' });
+    return res.json(catalogo.conAltura(h));
+  }
+  const h = Number(req.query.masAltosQue ?? 0);
+  if (!Number.isFinite(h)) return res.status(400).json({ error: 'masAltosQue inválido' });
+  res.json(catalogo.masAltosQue(h, limite));
+});
+
+app.get('/api/edificios/:id', (req, res) => {
+  const r = catalogo.porCodigo(Number(req.params.id));
+  if (!r.encontrado) return res.status(404).json({ error: 'edificio no existe', comparaciones: r.comparaciones });
+  res.json(r);
+});
+
 
 app.listen(PUERTO, () => console.log(`API de drones en http://localhost:${PUERTO}`));

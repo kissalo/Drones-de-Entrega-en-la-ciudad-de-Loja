@@ -1,0 +1,16 @@
+tipo,registros,metodo,tiempo(ms|us),comparaciones
+ordenamiento,1000,Inserción (simple),3.261,252806
+ordenamiento,1000,MergeSort,0.592,8741
+ordenamiento,1000,QuickSort,0.484,9166
+ordenamiento,10000,Inserción (simple),306.857,24829906
+ordenamiento,10000,MergeSort,2.813,123625
+ordenamiento,10000,QuickSort,1.650,99958
+ordenamiento,50000,Inserción (simple),14476.259,624462321
+ordenamiento,50000,MergeSort,41.248,733346
+ordenamiento,50000,QuickSort,11.838,470967
+busqueda,1000,Secuencial,2.749,504.5
+busqueda,1000,Binaria,1.347,9.0
+busqueda,50000,Secuencial,62.359,24904.5
+busqueda,50000,Binaria,0.910,14.7
+busqueda,500000,Secuencial,1743.383,246804.5
+busqueda,500000,Binaria,1.478,18.0
