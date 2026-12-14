@@ -2,12 +2,16 @@
 // obstáculo de sensor en pleno vuelo (RF-05) que dispara la ruta alterna (RF-08).
 import { useEffect, useRef, useState } from 'react';
 import Escena3D from './Escena3D.jsx';
+import MapaLeaflet from './MapaLeaflet.jsx';
 
 const csv = (t) => t.trim().split('\n').map((l) => l.split(',').map(Number));
 const ndjson = (t) => t.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
 const FINALES = ['ok', 'sin_ruta', 'error'];
 
 export default function App() {
+  const [ver2D, setVer2D] = useState(true);
+  const elegir = (tipo, fila, col) => setF((a) =>
+  tipo === 'origen' ? { ...a, of: fila, oc: col } : { ...a, df: fila, dc: col });
   const [datos, setDatos] = useState(null);
   const [f, setF] = useState({ of: 3, oc: 3, df: 30, dc: 28, pesoKg: 2, vel: 0, dir: 90, bateria: 80 });
   const [ruta, setRuta] = useState(null);
@@ -72,6 +76,7 @@ export default function App() {
     <div className="app">
       <div className="panel">
         <h1>Drones de entrega · Loja</h1>
+        <button className="sec" onClick={() => setVer2D(!ver2D)}>{ver2D ? 'Ver en 3D' : 'Ver mapa'}</button>
         <h2>Pedido</h2>
         <div className="fila">{num('of', 'Origen fila', 0, 39)}{num('oc', 'Origen col', 0, 39)}</div>
         <div className="fila">{num('df', 'Destino fila', 0, 39)}{num('dc', 'Destino col', 0, 39)}</div>
@@ -115,7 +120,9 @@ export default function App() {
       </div>
       <div className="escena">
         {datos ? <Escena3D datos={datos} ruta={ruta} obstaculos={obst} seguir={seguir} factor={factor} dronRef={dronRef} onTelemetria={setTele} />
-               : <p style={{ padding: 20 }}>Cargando mapa…</p>}
+              : <p style={{ padding: 20 }}>Cargando mapa…</p>}
+        {datos && <MapaLeaflet datos={datos} ruta={ruta} obstaculos={obst} tele={tele} visible={ver2D}
+              origen={{ fila: f.of, col: f.oc }} destino={{ fila: f.df, col: f.dc }} onElegir={elegir} />}
       </div>
     </div>
   );

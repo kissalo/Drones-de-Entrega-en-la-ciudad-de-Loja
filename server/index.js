@@ -2,7 +2,7 @@
 import express from 'express';
 import {
   PUERTO, DATA_DIR, FILAS, COLS, CAPAS, TAM_CELDA, ALTURAS_CAPA, PESO_MAX_KG, BATERIA_WH,
-  VEL_CRUCERO, VEL_DESCENSO, ALTURA_ENTREGA,
+  VEL_CRUCERO, VEL_DESCENSO, ALTURA_ENTREGA, CENTRO
 } from './config.js';
 import { Despachador } from './pedidos/despachador.js';
 
@@ -14,7 +14,7 @@ const despachador = new Despachador();
 const esEntero = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
 
 app.get('/api/config', (_req, res) =>
-  res.json({ FILAS, COLS, CAPAS, TAM_CELDA, ALTURAS_CAPA, PESO_MAX_KG, BATERIA_WH, VEL_CRUCERO, VEL_DESCENSO, ALTURA_ENTREGA }));
+  res.json({ CENTRO, FILAS, COLS, CAPAS, TAM_CELDA, ALTURAS_CAPA, PESO_MAX_KG, BATERIA_WH, VEL_CRUCERO, VEL_DESCENSO, ALTURA_ENTREGA }));
 
 app.get('/api/estado', (_req, res) => res.json(despachador.resumen()));
 

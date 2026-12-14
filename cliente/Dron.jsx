@@ -59,6 +59,7 @@ export default function Dron({ escena, ruta, base, terreno, config, seguir, fact
         const fi = Math.min(config.FILAS - 1, Math.max(0, Math.round(dron.position.z / config.TAM_CELDA)));
         const ci = Math.min(config.COLS - 1, Math.max(0, Math.round(dron.position.x / config.TAM_CELDA)));
         onTelemetria({
+          x: dron.position.x, y: dron.position.z, 
           altSuelo: Math.round(dron.position.y + base - terreno[fi][ci]),
           v: fase === 'cargando' || fase === 'entregado' ? 0 : ruta[i].v,
           progreso: Math.round((100 * t) / total), fase,
