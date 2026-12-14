@@ -15,8 +15,11 @@
     "prueba:busqueda": "node busqueda/prueba-busqueda.js && node busqueda/prueba-busqueda-archivo.js",
     "prueba:heap": "node pruebas/prueba-heap.js",
     "benchmark:heap": "node pruebas/benchmark-heap.js",
-    "prueba:todo": "npm run prueba && npm run prueba:orden && npm run prueba:busqueda && npm run prueba:heap"
+    "prueba:catalogo": "node pruebas/prueba-catalogo.js",
+    "cuadro:u2": "node pruebas/benchmark-cuadro-u2.js",
+    "prueba:todo": "npm run prueba && npm run prueba:orden && npm run prueba:busqueda && npm run prueba:heap && npm run prueba:catalogo"
   },
+
   "dependencies": {
     "chart.js": "^4.6.1",
     "chartjs-node-canvas": "^5.0.0",
